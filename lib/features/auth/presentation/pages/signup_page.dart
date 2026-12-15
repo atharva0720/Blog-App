@@ -1,10 +1,15 @@
 import 'package:blog_app/core/theme/app_pallete.dart';
+import 'package:blog_app/features/auth/presentation/pages/login_page.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_field.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_gradient_button.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignUpPage extends StatefulWidget {
+
+
+  static route()=> MaterialPageRoute(builder: (context)=> const SignUpPage(),
+                    );
   const new({super.key});
 
   @override
@@ -25,6 +30,8 @@ class _SignupPageState extends State<SignUpPage> {
     passwordContoller.dispose();
     super.dispose();
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -55,24 +62,32 @@ class _SignupPageState extends State<SignUpPage> {
               SizedBox(height: 15,),
               AuthField(hintText: "Password",controller: passwordContoller,isPassWord: true,),
               SizedBox(height: 15,),
-              AuthGradientButton(),
+              AuthGradientButton(btn_name: "Sign Up",),
               SizedBox(height: 20,),
-              RichText(text: TextSpan(
-                  text: "Allready have a account?",
-                  style: Theme.of(context).textTheme.titleMedium,
-                  children: [
-          
-                    TextSpan(
-                      text: " Sign In",
-                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppPallete.gradient1,
-                        fontWeight: FontWeight.bold,
-                       )
-                       
-                    )
-                  ]
-              ),
-              
+              GestureDetector(
+
+                onTap: () {
+                  Navigator.push(context,
+                  Login.route()
+                  );
+                },
+                child: RichText(text: TextSpan(
+                    text: "Allready have a account?",
+                    style: Theme.of(context).textTheme.titleMedium,
+                    children: [
+                          
+                      TextSpan(
+                        text: " Sign In",
+                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: AppPallete.gradient1,
+                          fontWeight: FontWeight.bold,
+                         )
+                         
+                      )
+                    ]
+                ),
+                
+                ),
               )
               
               

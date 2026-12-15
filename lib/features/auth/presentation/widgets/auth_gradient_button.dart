@@ -1,8 +1,11 @@
 import 'package:blog_app/core/theme/app_pallete.dart';
 import 'package:material_ui/material_ui.dart';
 
+
+
 class AuthGradientButton extends StatelessWidget {
-  const AuthGradientButton({super.key});
+  final String btn_name;
+  const AuthGradientButton({super.key , required this.btn_name});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +30,7 @@ class AuthGradientButton extends StatelessWidget {
         shadowColor: Colors.transparent,
        
       ),
-      child: Text("Sign UP",
+      child: Text(btn_name,
       style: TextStyle(
         fontSize: 17,
         fontWeight:FontWeight.w600

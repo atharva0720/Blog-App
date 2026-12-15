@@ -1,4 +1,5 @@
 import 'package:blog_app/core/theme/theme.dart';
+import 'package:blog_app/features/auth/presentation/pages/login_page.dart';
 import 'package:blog_app/features/auth/presentation/pages/signup_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +17,8 @@ class MyApp extends StatelessWidget {
       title: 'Blog App ',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkThemeMode,
-      home:  SignUpPage(),
+      // home:  SignUpPage(),
+      home: Login(),
     );
   }
 }
