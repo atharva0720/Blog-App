@@ -1,9 +1,11 @@
 import 'package:blog_app/core/theme/theme.dart';
 import 'package:blog_app/features/auth/presentation/pages/login.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  final supabase= Supabase.initialize(url: "https://zuddnqeimuhseekmshcv.supabase.co");
+   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
